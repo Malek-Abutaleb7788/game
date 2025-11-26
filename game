@@ -1,0 +1,60 @@
+import turtle
+import random
+import time
+
+scr=turtle.Screen()
+scr.bgcolor("pink")
+
+scr.setup(1600,1600)
+scr.tracer(0)
+# player
+
+p=turtle.Turtle()
+p.shape("triangle")
+p.color("Red")
+p.up()
+p.goto(0, -700)
+p.setheading(90)
+# score
+
+score=0
+score_display=turtle.Turtle()
+score_display.hideturtle()
+p.up()
+p.goto(-700, 700)
+score_display.color("black")
+score_display.write(f"score: {score}", font=("arial", 16, "normal"))
+# balloon list
+
+balloons=[]
+game_speed=0.02
+difficulty_increase=0.001
+spawn_interval=2
+last_spawn_time=time.time()
+running=True
+#player movement
+
+def move_left():
+    x = p.xcor()-30
+    if x > -750:
+        p.setx(x)
+
+def move_right():
+    x = p.xcor()+30
+    if x < 750:
+        p.setx(x)
+
+def spawn_balloon():
+    balloon=turtle.Turtle()
+    balloon.up()
+    balloon.shape("circle")
+    colour = ["blue", "purple", "green", "yellow", "orange"]
+    balloon.color(random.choice(colour))
+    balloon.goto(random.randint(-750, 750), random.randint(-750, 750))
+    balloon.speed=random.uniform(1, 5)
+    if random.random() < 0.2:
+        balloon.color("Black")
+        balloon.is_bomb=True
+    else:
+       balloon.is_bomb=False
+    balloons.append(balloon) 
